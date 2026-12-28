@@ -7,6 +7,7 @@ h2{font-size:12.5pt;margin:11pt 0 3pt;color:#0b5566;break-after:avoid} p{margin:
 table{border-collapse:collapse;width:100%;} tr{break-inside:avoid} th,td{border:1px solid #b9c4c9;padding:4pt 7pt;text-align:left;vertical-align:top} th{background:#e8f1f3}
 .now td{background:#fff3d6;font-weight:600} .qa{break-inside:avoid;margin-bottom:7pt} .qa b{display:block}
 figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;display:block} figcaption{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:9.5pt;color:#3d4a51;margin-top:3pt}
+.papers{font-size:9.6pt} a{color:#0b5566}
 </style></head><body>
 <h1>Shrimp Disease Project: Overview</h1>
 <p class="date">Computer Vision and Pattern Recognition, final term project. Last updated: 28 December 2026</p>
@@ -48,9 +49,25 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <figure><img src="farm.jpg" alt="Four farm photos"><figcaption><span>Healthy</span><span>Black gill</span><span>White spot</span><span>White spot</span></figcaption></figure>
 
 
+<h2>What we need to do</h2>
+<table><tr><th style="width:5%">#</th><th>Task</th><th style="width:22%">Who</th><th style="width:22%">When</th></tr>
+<tr><td>1</td><td>Collect all three names (exact spelling), IDs, group number, section and contribution %</td><td>All members</td><td>Now</td></tr>
+<tr><td>2</td><td>Copy the proposal text and the diagram onto the handwritten form</td><td>One member</td><td>Now</td></tr>
+<tr><td>3</td><td>Read the three papers on the next page and explain them to each other</td><td>One paper each</td><td>While Kaggle trains</td></tr>
+<tr><td>4</td><td>Look at the results together: did background mixing help?</td><td>All members</td><td>After training</td></tr>
+<tr><td>5</td><td>Check the report, then practise the answers on the next page</td><td>All members</td><td>Before presenting</td></tr></table>
+
+<h2 style="break-before:page;margin-top:0">Three papers to know</h2>
+<p>All three used the same dataset as us. Read them before presenting; one member could take each paper and explain it to the others.</p>
+<table class="papers"><tr><th style="width:19%">Paper</th><th>What they did</th><th>What they found</th><th>How we differ</th></tr>
+<tr><td><b>Juarto and Widianto, 2026</b><br><a href="https://doi.org/10.62411/jcta.17815">doi.org/10.62411/ jcta.17815</a><br>Read: abstract, sections 4.2 and 4.3</td><td>Checked whether scores are too high because photos of the same shrimp are in both training and testing</td><td>Healthy vs diseased score (balanced accuracy): 0.976 with a random split, 0.934 when each shrimp stays on one side</td><td>Their main score is only healthy vs diseased. We use all four groups, test the background directly and try to fix it.</td></tr>
+<tr><td><b>ShrimpXNet, 2025</b><br><a href="https://arxiv.org/abs/2601.00832">arxiv.org/abs/ 2601.00832</a><br>Read: abstract, pages 2 and 3, results</td><td>Removed the background from every photo and compared six networks</td><td>ConvNeXt-Tiny was best, with 96.88% accuracy</td><td>They do not say whether photos of one shrimp were kept together, and give no background-only score. We do both.</td></tr>
+<tr><td><b>Truong et al., 2026</b><br><a href="https://arxiv.org/abs/2609.23397">arxiv.org/abs/ 2609.23397</a><br>Read: abstract, sections 4.2 and 4.3</td><td>Enlarged the dataset to 4,348 images and removed the background from some of them</td><td>About 96% accuracy on validation photos; the final test had only 70 images</td><td>They do not report whether removing the background helped. We test that directly.</td></tr></table>
+
 <h2>If the teacher asks</h2>
 <div class="qa"><b>What is new?</b>Others removed the background. In the papers we read, nobody measured how much the background alone gives away on the four classes, or tested the fix on unseen backgrounds. We do both, and we try background mixing.</div>
 <div class="qa"><b>What is not new?</b>Swapping backgrounds is a known idea in other fields, and others have already split this dataset by animal. We cite them.</div>
+<div class="qa"><b>Others got about 96%. Why might yours be lower?</b>Our test is harder: the network never sees any photo of a test shrimp during training. A lower score can be a more honest one.</div>
 <div class="qa"><b>What did you use from the lessons?</b>KNN, the CNN, VGG16 transfer learning, augmentation, the confusion matrix and Grad-CAM.</div>
 <div class="qa"><b>What are your results?</b>We do not have final results yet. If our idea does not help, we will report that honestly.</div>
 </body></html>
