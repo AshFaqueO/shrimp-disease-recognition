@@ -1,0 +1,35 @@
+{
+ "repeat_groups": 17,
+ "ids_involved": 36,
+ "contradictory_animals": 2,
+ "dropped_photos": [
+  "Healthy-26-img-1.jpg",
+  "Healthy-26-img-2.jpg",
+  "Healthy-27-img-1.jpg",
+  "Healthy-27-img-2.jpg",
+  "Healthy-27-img-3.jpg",
+  "BG-26-img-1.jpg",
+  "BG-5-img-1.jpg",
+  "WSSV-12-img-1.jpg",
+  "WSSV-12-img-2.jpg"
+ ],
+ "images": 1140,
+ "shrimp": 395,
+ "images_per_class": {
+  "BG": 196,
+  "BG+WSSV": 220,
+  "Healthy": 398,
+  "WSSV": 326
+ },
+ "shrimp_per_class": {
+  "BG": 68,
+  "BG+WSSV": 79,
+  "Healthy": 136,
+  "WSSV": 112
+ },
+ "boxes": 5548,
+ "boxes_per_disease": {
+  "WSSV": 4629,
+  "BG": 919
+ }
+}

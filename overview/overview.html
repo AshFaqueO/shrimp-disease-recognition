@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shrimp Disease Project: Overview</title>
+<style>
+@page{size:A4;margin:13mm 17mm}
+body{font:10.3pt/1.38 "Segoe UI",Arial,sans-serif;color:#1b2226;margin:0}
+h1{font-size:20pt;line-height:1.2;margin:0 0 2pt} .date{color:#55626a;font-size:9.5pt;margin:0 0 10pt}
+h2{font-size:12.5pt;margin:11pt 0 3pt;color:#0b5566;break-after:avoid} p{margin:0 0 6pt} ul,ol{margin:0 0 6pt;padding-left:18pt} li{margin-bottom:3pt}
+table{border-collapse:collapse;width:100%;} tr{break-inside:avoid} th,td{border:1px solid #b9c4c9;padding:4pt 7pt;text-align:left;vertical-align:top} th{background:#e8f1f3}
+.now td{background:#fff3d6;font-weight:600} .qa{break-inside:avoid;margin-bottom:7pt} .qa b{display:block}
+figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;display:block} figcaption{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:9.5pt;color:#3d4a51;margin-top:3pt}
+</style></head><body>
+<h1>Shrimp Disease Project: Overview</h1>
+<p class="date">Computer Vision and Pattern Recognition, final term project. Last updated: 28 December 2026</p>
+
+<p><b>In one sentence:</b> we are teaching a computer to recognise shrimp diseases from photos, and making sure it looks at the shrimp, not the background.</p>
+
+<h2>Why this project</h2>
+<ul><li>Shrimp farming matters in Bangladesh, and disease causes big losses. A photo check could give farmers an early warning.</li>
+<li>We use a public dataset, ShrimpDiseaseImageBD: 1,149 photos in four groups. These are healthy, black gill (BG), white spot (WSSV), and both diseases.</li></ul>
+<figure><img src="groups.jpg" alt="One photo from each group"><figcaption><span>Healthy</span><span>Black gill (BG)</span><span>White spot (WSSV)</span><span>Both diseases</span></figcaption></figure>
+
+
+<h2>The problem we found</h2>
+<p>The background colour is linked to the disease. We gave a simple program only the background colour, with no shrimp at all. It scored 0.53 out of 1 (macro F1). Always giving the same answer scores 0.13.</p>
+<p>So a network can get good marks without looking at the disease. On a real farm, that would fail.</p>
+
+<h2>Our idea: background mixing</h2>
+<p>During training, we keep changing the background colour at random. The colour then gives no clue, so the network has to look at the shrimp.</p>
+<figure><img src="mixing.jpg" alt="The same shrimp on four background colours"><figcaption><span>Real photo</span><span>Mixed</span><span>Mixed</span><span>Mixed</span></figcaption></figure>
+
+
+<h2>What we compare</h2>
+<ul><li><b>Networks:</b> the CNN from our lessons, VGG16, ResNet50 and ConvNeXt-Tiny</li>
+<li><b>Our method:</b> with and without background mixing, and against removing the background completely</li>
+<li><b>Grad-CAM:</b> shows where the network looks, so we can check whether it is the diseased spot</li></ul>
+
+<h2 style="break-before:page;margin-top:0">Workflow</h2>
+<table><tr><th style="width:5%">#</th><th>Step</th><th style="width:36%">Status</th></tr>
+<tr><td>1</td><td>Choose the dataset</td><td>Done</td></tr>
+<tr><td>2</td><td>Check and clean it. We removed 9 photos of 2 shrimp with contradictory labels, which leaves 1,140.</td><td>Done</td></tr>
+<tr><td>3</td><td>Read other papers, to see what is already known</td><td>Mostly done</td></tr>
+<tr><td>4</td><td>Write the code</td><td>Done</td></tr>
+<tr class="now"><td>5</td><td>Train the networks on Kaggle</td><td>We are here: the short test passed, and the full training is waiting in Kaggle's queue</td></tr>
+<tr><td>6</td><td>Test fairly: on shrimp the network has never seen, on new background colours, and on 338 farm photos from another source</td><td>After training</td></tr>
+<tr><td>7</td><td>Write the report</td><td>After the results</td></tr></table>
+
+<h2>Farm photos</h2>
+<p>These are a separate set of shrimp photos, mostly taken by farmers in Khulna with their own phones (A. H. Raju, Zenodo, 2026). We never train on them. The backgrounds are hands, bowls and wooden boards, so they show whether our method works outside our dataset. Farmers judged the diseases by eye, and there are no photos with both diseases.</p>
+<figure><img src="farm.jpg" alt="Four farm photos"><figcaption><span>Healthy</span><span>Black gill</span><span>White spot</span><span>White spot</span></figcaption></figure>
+
+
+<h2>If the teacher asks</h2>
+<div class="qa"><b>What is new?</b>Others removed the background. In the papers we read, nobody measured how much the background alone gives away on the four classes, or tested the fix on unseen backgrounds. We do both, and we try background mixing.</div>
+<div class="qa"><b>What is not new?</b>Swapping backgrounds is a known idea in other fields, and others have already split this dataset by animal. We cite them.</div>
+<div class="qa"><b>What did you use from the lessons?</b>KNN, the CNN, VGG16 transfer learning, augmentation, the confusion matrix and Grad-CAM.</div>
+<div class="qa"><b>What are your results?</b>We do not have final results yet. If our idea does not help, we will report that honestly.</div>
+</body></html>

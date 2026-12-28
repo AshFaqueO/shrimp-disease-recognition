@@ -1,0 +1,54 @@
+{
+ "images": 1149,
+ "shrimp": 416,
+ "images_per_class": {
+  "BG": 198,
+  "BG+WSSV": 220,
+  "Healthy": 403,
+  "WSSV": 328
+ },
+ "shrimp_per_class": {
+  "BG": 75,
+  "BG+WSSV": 81,
+  "Healthy": 142,
+  "WSSV": 118
+ },
+ "photos_per_shrimp": {
+  "3": 341,
+  "2": 51,
+  "1": 24
+ },
+ "sizes": [
+  [
+   "2048",
+   "2048",
+   "1149"
+  ]
+ ],
+ "unreadable": [],
+ "exact_duplicates": 0,
+ "annotated_images": 746,
+ "annotated_identical_to_raw": 746,
+ "images_without_boxes": [],
+ "boxes": 5569,
+ "boxes_per_disease": {
+  "WSSV": 4646,
+  "BG": 923
+ },
+ "median_box_side_px_at_224": {
+  "BG": 7.1,
+  "WSSV": 4.6
+ },
+ "share_boxes_under_8px_at_224": {
+  "BG": 0.567,
+  "WSSV": 0.819
+ },
+ "authors_rows": 416,
+ "authors_files_match": true,
+ "mask_frac": {
+  "BG": 0.159,
+  "BG+WSSV": 0.137,
+  "Healthy": 0.161,
+  "WSSV": 0.152
+ }
+}

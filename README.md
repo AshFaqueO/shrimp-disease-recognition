@@ -1,0 +1,49 @@
+# Shrimp disease recognition
+
+We use photos to tell whether a shrimp is healthy, has black gill (BG), has white spot disease (WSSV), or has both diseases.
+
+**Training is in progress. There are no final results yet.**
+
+## Why change the background?
+
+A nearest-neighbour classifier using background colour alone scored **0.53 macro F1**. Always guessing one class scored **0.13**. A network could learn the colour of the surface under the shrimp and miss the signs of disease.
+
+During training, **background mixing** picks a class with equal probability, then a random training photo from that class. A mask protects the shrimp while we shift the background towards the other photo's colour. The first image is the original.
+
+![The same shrimp in the original photo and three mixed versions](overview/mixing.jpg)
+
+## What we compare
+
+We compare a small CNN, frozen and fine-tuned VGG16, ResNet50 and ConvNeXt-Tiny. We test original, mixed and removed backgrounds on unseen animals and background colours. We also check whether Grad-CAM highlights marked lesions and whether a model can recognise both diseases after seeing only single diseases and healthy shrimp.
+
+Earlier work already split this dataset by animal and removed backgrounds. Other studies swapped backgrounds across classes. Our study measures the colour clue here and tests whether mixing colours equally across classes helps. See [PLAN.md](PLAN.md) and [papers.md](papers.md).
+
+| Folder | Contents |
+| --- | --- |
+| `src/` | Data checks, training, analysis and farm test |
+| `notebook/` | Kaggle notebooks and their build script |
+| `overview/` | Illustrated overview and PDF build script |
+| `figures/` | Sample photos, class counts and augmentation examples |
+| `results/` | Data audit, cleaning summary and possible repeats |
+
+## How to run
+
+**Kaggle** — Attach the extracted ShrimpDiseaseImageBD dataset with its `Raw Images` folder intact. Enable a GPU and internet access for pretrained weights. Run all cells in `notebook/quick.ipynb` to check the setup. Use `notebook/shrimp-disease-recognition.ipynb` for full training.
+
+**Local** — Use Python 3.13 and a CUDA GPU. Extract the dataset under `data/ShrimpDiseaseImageBD/` or set `SHRIMP_DATA` to the folder containing `Raw Images`, the annotations and the summary spreadsheet. Run from the repository root.
+
+```sh
+python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+python src/prepare.py
+python src/find_repeats.py
+python src/clean.py
+python src/train.py all --seeds 42 43 44
+python src/analyze.py
+```
+
+## Data and credits
+
+The original photo collections are not included. Both sources use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- [ShrimpDiseaseImageBD](https://doi.org/10.17632/jhrtdj9txm.3), Islam et al., Mendeley Data, version 3. We use 1,140 photos after cleaning.
+- [Farm photos](https://doi.org/10.5281/zenodo.24557760), A. H. Raju, Zenodo. We reserve 338 photos for a separate test. [overview/farm.jpg](overview/farm.jpg) shows cropped copies.

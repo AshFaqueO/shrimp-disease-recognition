@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="960" height="400" fill="#fff"/>
+<g fill="#fff" stroke="#222" stroke-width="1.6">
+<rect x="20" y="60" width="150" height="80" rx="6"/><rect x="210" y="60" width="160" height="80" rx="6"/><rect x="640" y="60" width="150" height="80" rx="6"/>
+<rect x="640" y="230" width="150" height="80" rx="6"/><rect x="430" y="230" width="160" height="80" rx="6"/><rect x="210" y="230" width="160" height="80" rx="6"/><rect x="20" y="230" width="150" height="80" rx="6"/></g>
+<rect x="410" y="45" width="190" height="110" rx="6" fill="#fff0e6" stroke="#d9540b" stroke-width="3.5"/>
+<g font-weight="bold"><text x="95" y="95">Input photo</text><text x="290" y="95">Preprocess</text><text x="505" y="82" fill="#a33c00">Background mixing</text><text x="715" y="95">Augmentation</text><text x="715" y="265">VGG16</text><text x="510" y="265">Two outputs</text><text x="290" y="265">Loss (training)</text><text x="95" y="265">Output</text></g>
+<g font-size="13"><text x="95" y="117">shrimp on a sheet</text><text x="290" y="117">384 × 384, shrimp mask</text><text x="505" y="104">background takes the colour</text><text x="505" y="121">of a random photo from</text><text x="505" y="138">a random class</text><text x="715" y="117">flip, rotate, colour, noise</text>
+<text x="715" y="287">pretrained backbone</text><text x="510" y="287">BG? and WSSV?</text><text x="290" y="287">class-weighted BCE</text><text x="95" y="287">one of 4 classes</text></g>
+<text x="505" y="33" font-weight="bold" fill="#a33c00">OUR CONTRIBUTION (training only)</text>
+<g stroke="#222" stroke-width="1.8" fill="none" marker-end="url(#a)"><path d="M170 100H208"/><path d="M370 100H406"/><path d="M602 100H638"/><path d="M715 140V228"/><path d="M640 270H592"/><path d="M430 270H372"/><path d="M510 310V350H95V312"/></g>
+<path d="M790 270H870" stroke="#222" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/><text x="875" y="255" font-weight="bold">Grad-CAM</text><text x="875" y="290" font-size="13">compared with</text><text x="875" y="306" font-size="13">lesion boxes</text>
+<text x="300" y="370" font-size="13">answers combined: no/no = Healthy, yes/no = BG, no/yes = WSSV, yes/yes = both</text>
+</svg>
