@@ -10,7 +10,7 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 .papers{font-size:9.6pt} a{color:#0b5566}
 </style></head><body>
 <h1>Shrimp Disease Project: Overview</h1>
-<p class="date">Computer Vision and Pattern Recognition, final term project. Last updated: 28 December 2026</p>
+<p class="date">Computer Vision and Pattern Recognition, final term project. Last updated: 29 December 2026</p>
 
 <p><b>In one sentence:</b> we are teaching a computer to recognise shrimp diseases from photos, and making sure it looks at the shrimp, not the background.</p>
 
@@ -40,9 +40,9 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <tr><td>2</td><td>Check and clean it. We removed 9 photos of 2 shrimp with contradictory labels, which leaves 1,140.</td><td>Done</td></tr>
 <tr><td>3</td><td>Read other papers, to see what is already known</td><td>Mostly done</td></tr>
 <tr><td>4</td><td>Write the code</td><td>Done</td></tr>
-<tr class="now"><td>5</td><td>Train the networks on Kaggle</td><td>We are here: the short test passed, and the full training is running</td></tr>
-<tr><td>6</td><td>Test fairly: on shrimp the network has never seen, on new background colours, and on 338 farm photos from another source</td><td>After training</td></tr>
-<tr><td>7</td><td>Write the report</td><td>After the results</td></tr></table>
+<tr><td>5</td><td>Train the networks on Kaggle (360 training runs, about 8 hours)</td><td>Done</td></tr>
+<tr class="now"><td>6</td><td>Test fairly: on shrimp the network has never seen, on new background colours, and on 338 farm photos from another source</td><td>We are here: only the farm photos are left</td></tr>
+<tr><td>7</td><td>Write the report</td><td>Next</td></tr></table>
 
 <h2>Farm photos</h2>
 <p>These are a separate set of shrimp photos, mostly taken by farmers in Khulna with their own phones (A. H. Raju, Zenodo, 2026). We never train on them. The backgrounds are hands, bowls and wooden boards, so they show whether our method works outside our dataset. Farmers judged the diseases by eye, and there are no photos with both diseases.</p>
@@ -53,9 +53,23 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <table><tr><th style="width:5%">#</th><th>Task</th><th style="width:22%">Who</th><th style="width:22%">When</th></tr>
 <tr><td>1</td><td>Collect all three names (exact spelling), IDs, group number, section and contribution %</td><td>All members</td><td>Now</td></tr>
 <tr><td>2</td><td>Copy the proposal text and the diagram onto the handwritten form</td><td>One member</td><td>Now</td></tr>
-<tr><td>3</td><td>Read the three papers on the next page and explain them to each other</td><td>One paper each</td><td>While Kaggle trains</td></tr>
-<tr><td>4</td><td>Look at the results together: did background mixing help?</td><td>All members</td><td>After training</td></tr>
-<tr><td>5</td><td>Check the report, then practise the answers on the next page</td><td>All members</td><td>Before presenting</td></tr></table>
+<tr><td>3</td><td>Read the three papers on the last page and explain them to each other</td><td>One paper each</td><td>Now</td></tr>
+<tr><td>4</td><td>Look at the results together: did background mixing help?</td><td>All members</td><td>Now</td></tr>
+<tr><td>5</td><td>Check the report, then practise the answers on the last page</td><td>All members</td><td>Before presenting</td></tr></table>
+
+<h2 style="break-before:page;margin-top:0">First results</h2>
+<p>Scores are macro F1: 1 is perfect. Each score is the average of three rounds of training. The farm photos are not tested yet.</p>
+<table><tr><th>VGG16 version</th><th style="width:22%">New shrimp</th><th style="width:26%">New background colours</th></tr>
+<tr><td>Plain VGG16</td><td>0.703</td><td>0.492</td></tr>
+<tr><td>Our full method (mixing, two-output head, larger photos)</td><td><b>0.732</b></td><td>0.557</td></tr>
+<tr><td>Our method without background mixing</td><td>0.727</td><td>0.539</td></tr>
+<tr><td>Our method with the background removed instead</td><td>0.725</td><td><b>0.605</b></td></tr></table>
+<ul style="margin-top:6pt"><li><b>Our full method beats plain VGG16</b> on both tests.</li>
+<li><b>Background mixing alone gave no clear gain.</b> The difference is small enough to be chance. Larger photos and the two-output head helped more.</li>
+<li><b>Removing the background worked better than mixing</b> on new background colours.</li>
+<li><b>Splitting by photo makes scores look too good.</b> When photos of one shrimp are in both training and testing, F1 rises by 0.04 to 0.13, depending on the network.</li>
+<li><b>Best network:</b> ConvNeXt-Tiny with our method, 0.757 on new shrimp.</li>
+<li><b>Both diseases together is still hard.</b> A network trained without any such photos named both diseases in only 7% of them.</li></ul>
 
 <h2 style="break-before:page;margin-top:0">Three papers to know</h2>
 <p>All three used the same dataset as us. Read them before presenting; one member could take each paper and explain it to the others.</p>
@@ -69,5 +83,5 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <div class="qa"><b>What is not new?</b>Swapping backgrounds is a known idea in other fields, and others have already split this dataset by animal. We cite them.</div>
 <div class="qa"><b>Others got about 96%. Why might yours be lower?</b>Our test is harder: the network never sees any photo of a test shrimp during training. A lower score can be a more honest one.</div>
 <div class="qa"><b>What did you use from the lessons?</b>KNN, the CNN, VGG16 transfer learning, augmentation, the confusion matrix and Grad-CAM.</div>
-<div class="qa"><b>What are your results?</b>We do not have final results yet. If our idea does not help, we will report that honestly.</div>
+<div class="qa"><b>What are your results?</b>Our full method beat plain VGG16 (0.732 against 0.703). Background mixing alone gave no clear gain, and removing the background worked better on new background colours. We report this honestly.</div>
 </body></html>

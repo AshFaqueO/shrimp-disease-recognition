@@ -2,7 +2,7 @@
 
 We use photos to tell whether a shrimp is healthy, has black gill (BG), has white spot disease (WSSV), or has both diseases.
 
-**Training is in progress. There are no final results yet.**
+**Status:** training is finished. First results are in [Project Overview.pdf](Project%20Overview.pdf). The test on farm photos is still to do.
 
 ## Why change the background?
 
