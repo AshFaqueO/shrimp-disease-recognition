@@ -2,7 +2,16 @@
 
 We use photos to tell whether a shrimp is healthy, has black gill (BG), has white spot disease (WSSV), or has both diseases.
 
-**Status:** training is finished. First results are in [Project Overview.pdf](Project%20Overview.pdf). The test on farm photos is still to do.
+**Status:** training and testing are finished. The report is being written.
+
+| VGG16 version (macro F1) | New shrimp | New background colours | Farm photos |
+| --- | --- | --- | --- |
+| Plain | 0.703 | 0.492 | 0.309 |
+| Our full method | 0.732 | 0.557 | 0.386 |
+| Without background mixing | 0.727 | 0.539 | 0.391 |
+| Background removed instead | 0.725 | 0.605 | 0.287 |
+
+Our full method beats plain VGG16, but background mixing alone gives no clear gain. Removing the background helps on new background colours and hurts on farm photos. No version is ready for farm use. All scores are in `results/analysis.json` and `results/farm_test.json`.
 
 ## Why change the background?
 
@@ -24,7 +33,7 @@ Earlier work already split this dataset by animal and removed backgrounds. Other
 | `notebook/` | Kaggle notebooks and their build script |
 | `overview/` | Illustrated overview and PDF build script |
 | `figures/` | Sample photos, class counts and augmentation examples |
-| `results/` | Data audit, cleaning summary and possible repeats |
+| `results/` | Scores, test groups, data audit and cleaning summary |
 
 ## How to run
 
@@ -40,6 +49,8 @@ python src/clean.py
 python src/train.py all --seeds 42 43 44
 python src/analyze.py
 ```
+
+Another scikit-learn version may divide the shrimp into different test groups. `results/test_folds.csv` lists the groups behind our scores.
 
 ## Data and credits
 

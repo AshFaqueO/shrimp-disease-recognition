@@ -41,8 +41,8 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <tr><td>3</td><td>Read other papers, to see what is already known</td><td>Mostly done</td></tr>
 <tr><td>4</td><td>Write the code</td><td>Done</td></tr>
 <tr><td>5</td><td>Train the networks on Kaggle (360 training runs, about 8 hours)</td><td>Done</td></tr>
-<tr class="now"><td>6</td><td>Test fairly: on shrimp the network has never seen, on new background colours, and on 338 farm photos from another source</td><td>We are here: only the farm photos are left</td></tr>
-<tr><td>7</td><td>Write the report</td><td>Next</td></tr></table>
+<tr><td>6</td><td>Test fairly: on shrimp the network has never seen, on new background colours, and on 338 farm photos from another source</td><td>Done</td></tr>
+<tr class="now"><td>7</td><td>Write the report</td><td>We are here</td></tr></table>
 
 <h2>Farm photos</h2>
 <p>These are a separate set of shrimp photos, mostly taken by farmers in Khulna with their own phones (A. H. Raju, Zenodo, 2026). We never train on them. The backgrounds are hands, bowls and wooden boards, so they show whether our method works outside our dataset. Farmers judged the diseases by eye, and there are no photos with both diseases.</p>
@@ -57,19 +57,24 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <tr><td>4</td><td>Look at the results together: did background mixing help?</td><td>All members</td><td>Now</td></tr>
 <tr><td>5</td><td>Check the report, then practise the answers on the last page</td><td>All members</td><td>Before presenting</td></tr></table>
 
-<h2 style="break-before:page;margin-top:0">First results</h2>
-<p>Scores are macro F1: 1 is perfect. Each score is the average of three rounds of training. The farm photos are not tested yet.</p>
-<table><tr><th>VGG16 version</th><th style="width:22%">New shrimp</th><th style="width:26%">New background colours</th></tr>
-<tr><td>Plain VGG16</td><td>0.703</td><td>0.492</td></tr>
-<tr><td>Our full method (mixing, two-output head, larger photos)</td><td><b>0.732</b></td><td>0.557</td></tr>
-<tr><td>Our method without background mixing</td><td>0.727</td><td>0.539</td></tr>
-<tr><td>Our method with the background removed instead</td><td>0.725</td><td><b>0.605</b></td></tr></table>
-<ul style="margin-top:6pt"><li><b>Our full method beats plain VGG16</b> on both tests.</li>
+<h2 style="break-before:page;margin-top:0">Results</h2>
+<p>Scores are macro F1: 1 is perfect. Each score is the average of three rounds of training. We recalculated the scores in the first two columns from the saved predictions, and they match. Farm scores use the networks from round one.</p>
+<table><tr><th>VGG16 version</th><th style="width:15%">New shrimp</th><th style="width:20%">New background colours</th><th style="width:15%">Farm photos</th></tr>
+<tr><td>Plain VGG16</td><td>0.703</td><td>0.492</td><td>0.309</td></tr>
+<tr><td>Our full method (mixing, two-output head, larger photos)</td><td><b>0.732</b></td><td>0.557</td><td>0.386</td></tr>
+<tr><td>Our method without background mixing</td><td>0.727</td><td>0.539</td><td><b>0.391</b></td></tr>
+<tr><td>Our method with the background removed instead</td><td>0.725</td><td><b>0.605</b></td><td>0.287</td></tr>
+<tr><td>Always giving the same answer</td><td>0.129</td><td>0.129</td><td>0.240</td></tr></table>
+<ul style="margin-top:6pt"><li><b>Our full method beats plain VGG16</b> on all three tests.</li>
 <li><b>Background mixing alone gave no clear gain.</b> The difference is small enough to be chance. Larger photos and the two-output head helped more.</li>
-<li><b>Removing the background worked better than mixing</b> on new background colours.</li>
+<li><b>Removing the background gave mixed results.</b> It was best on new background colours but worst on farm photos.</li>
+<li><b>No version is ready for real farms.</b> All scores on farm photos are low, even for our method. This is an important finding, because tests on one dataset hide it.</li>
 <li><b>Splitting by photo makes scores look too good.</b> When photos of one shrimp are in both training and testing, F1 rises by 0.04 to 0.13, depending on the network.</li>
 <li><b>Best network:</b> ConvNeXt-Tiny with our method, 0.757 on new shrimp.</li>
 <li><b>Both diseases together is still hard.</b> A network trained without any such photos named both diseases in only 7% of them.</li></ul>
+<h2>Where the network looks (Grad-CAM)</h2>
+<p>Bright areas had the most influence. In the last photo, plain VGG16 looks at the background, while our method looks at the shrimp. Boxes mark the diseased spots. On average, 66% of the heat is on the shrimp with our method and 44% with plain VGG16. Some of this may come from the larger photos, which give a sharper map.</p>
+<img src="gradcam.jpg" alt="Grad-CAM heat maps for plain VGG16 and our method" style="display:block;width:72%;margin:4pt auto 0">
 
 <h2 style="break-before:page;margin-top:0">Three papers to know</h2>
 <p>All three used the same dataset as us. Read them before presenting; one member could take each paper and explain it to the others.</p>
@@ -79,9 +84,9 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <tr><td><b>Truong et al., 2026</b><br><a href="https://arxiv.org/abs/2609.23397">arxiv.org/abs/ 2609.23397</a><br>Read: abstract, sections 4.2 and 4.3</td><td>Enlarged the dataset to 4,348 images and removed the background from some of them</td><td>About 96% accuracy on validation photos; the final test had only 70 images</td><td>They do not report whether removing the background helped. We test that directly.</td></tr></table>
 
 <h2>If the teacher asks</h2>
-<div class="qa"><b>What is new?</b>Others removed the background. In the papers we read, nobody measured how much the background alone gives away on the four classes, or tested the fix on unseen backgrounds. We do both, and we try background mixing.</div>
+<div class="qa"><b>What is new?</b>Others removed the background. In the papers we read, nobody measured how much the background alone gives away on the four classes, or tested the fix on unseen backgrounds. We do both, try background mixing, and also test on photos from real farms.</div>
 <div class="qa"><b>What is not new?</b>Swapping backgrounds is a known idea in other fields, and others have already split this dataset by animal. We cite them.</div>
 <div class="qa"><b>Others got about 96%. Why might yours be lower?</b>Our test is harder: the network never sees any photo of a test shrimp during training. A lower score can be a more honest one.</div>
 <div class="qa"><b>What did you use from the lessons?</b>KNN, the CNN, VGG16 transfer learning, augmentation, the confusion matrix and Grad-CAM.</div>
-<div class="qa"><b>What are your results?</b>Our full method beat plain VGG16 (0.732 against 0.703). Background mixing alone gave no clear gain, and removing the background worked better on new background colours. We report this honestly.</div>
+<div class="qa"><b>What are your results?</b>Our full method beat plain VGG16 (0.732 against 0.703). Background mixing alone gave no clear gain, and removing the background helped only on new background colours. On farm photos every version scored low (0.39 at best), so this is not ready for farmers yet.</div>
 </body></html>

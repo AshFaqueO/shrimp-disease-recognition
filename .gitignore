@@ -29,3 +29,6 @@
 !/results/audit.json
 !/results/clean.json
 !/results/repeat_candidates.csv
+!/results/analysis.json
+!/results/farm_test.json
+!/results/test_folds.csv
