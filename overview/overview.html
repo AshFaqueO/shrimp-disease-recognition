@@ -42,7 +42,7 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <tr><td>4</td><td>Write the code</td><td>Done</td></tr>
 <tr><td>5</td><td>Train the networks on Kaggle (360 training runs, about 8 hours)</td><td>Done</td></tr>
 <tr><td>6</td><td>Test fairly: on shrimp the network has never seen, on new background colours, and on 338 farm photos from another source</td><td>Done</td></tr>
-<tr class="now"><td>7</td><td>Write the report</td><td>We are here</td></tr></table>
+<tr class="now"><td>7</td><td>Write the report</td><td>We are here: the draft is ready, and our names and details are missing</td></tr></table>
 
 <h2>Farm photos</h2>
 <p>These are a separate set of shrimp photos, mostly taken by farmers in Khulna with their own phones (A. H. Raju, Zenodo, 2026). We never train on them. The backgrounds are hands, bowls and wooden boards, so they show whether our method works outside our dataset. Farmers judged the diseases by eye, and there are no photos with both diseases.</p>
@@ -86,7 +86,7 @@ figure{margin:5pt auto 6pt;width:84%;break-inside:avoid} figure img{width:100%;d
 <h2>If the teacher asks</h2>
 <div class="qa"><b>What is new?</b>Others removed the background. In the papers we read, nobody measured how much the background alone gives away on the four classes, or tested the fix on unseen backgrounds. We do both, try background mixing, and also test on photos from real farms.</div>
 <div class="qa"><b>What is not new?</b>Swapping backgrounds is a known idea in other fields, and others have already split this dataset by animal. We cite them.</div>
-<div class="qa"><b>Others got about 96%. Why might yours be lower?</b>Our test is harder: the network never sees any photo of a test shrimp during training. A lower score can be a more honest one.</div>
+<div class="qa"><b>Others got about 96%. Why might yours be lower?</b>Our best accuracy is 76.9%, on shrimp the network has never seen. When photos of one shrimp can be in both training and testing, plain ConvNeXt-Tiny rises from 74.6% to 86.2%. That may explain part of the gap, but not all of it. Their settings and test photos were also different, and we did not repeat their experiments.</div>
 <div class="qa"><b>What did you use from the lessons?</b>KNN, the CNN, VGG16 transfer learning, augmentation, the confusion matrix and Grad-CAM.</div>
 <div class="qa"><b>What are your results?</b>Our full method beat plain VGG16 (0.732 against 0.703). Background mixing alone gave no clear gain, and removing the background helped only on new background colours. On farm photos every version scored low (0.39 at best), so this is not ready for farmers yet.</div>
 </body></html>
