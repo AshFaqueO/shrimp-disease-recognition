@@ -2,7 +2,7 @@
 
 We use photos to tell whether a shrimp is healthy, has black gill (BG), has white spot disease (WSSV), or has both diseases.
 
-**Status:** training and testing are finished. The report is being written.
+**Status:** training, testing and the report draft are finished.
 
 | VGG16 version (macro F1) | New shrimp | New background colours | Farm photos |
 | --- | --- | --- | --- |
@@ -34,6 +34,21 @@ Earlier work already split this dataset by animal and removed backgrounds. Other
 | `overview/` | Illustrated overview and PDF build script |
 | `figures/` | Sample photos, class counts and augmentation examples |
 | `results/` | Scores, test groups, data audit and cleaning summary |
+| `results/runs/` | One record (`.json`) and the saved predictions (`.npz`) for each of the 360 training runs |
+| `results/logs/` | Training logs from the two Kaggle GPUs |
+
+## What we ran on Kaggle
+
+The full notebook is `notebook/shrimp-disease-recognition.ipynb`. It ran on two Tesla T4 GPUs, with about 8 hours of training. The notebook does these steps in order:
+
+1. **Prepare** (`prepare.py`): check the photos, resize them and make the shrimp masks.
+2. **Clean** (`find_repeats.py`, `clean.py`): merge shrimp filed under several numbers and remove two with contradictory labels.
+3. **Train** (`train.py`): 360 runs over five test groups and three seeds (42, 43, 44), covering the networks, our method, its versions with one part changed, and the harder tests.
+4. **Analyse** (`analyze.py`, `figures.py`): scores, 95% intervals, Grad-CAM, background and lesion tests, and the figures.
+
+The farm photo test (`farm_test.py`) ran afterwards on a local computer with the trained weights. File names in `results/runs/` describe the settings. For example, `bg=mix` means background mixing, `bg=grey` means the background was removed, and `head=two` means the two-output head.
+
+The 20 saved weight files (1.2 GB) and the Grad-CAM arrays (142 MB) are too large for this repository. The notebook creates them again.
 
 ## How to run
 

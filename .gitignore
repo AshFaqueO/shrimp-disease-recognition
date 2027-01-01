@@ -32,3 +32,8 @@
 !/results/analysis.json
 !/results/farm_test.json
 !/results/test_folds.csv
+!/results/runs/
+!/results/runs/*.json
+!/results/runs/*.npz
+!/results/logs/
+!/results/logs/*.log
